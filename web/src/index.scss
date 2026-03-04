@@ -1,0 +1,18 @@
+// Carbon Design System imports
+@use '@carbon/react/scss/reset';
+@use '@carbon/react/scss/themes';
+@use '@carbon/react/scss/theme';
+@use '@carbon/react/scss/components';
+@use '@carbon/react/scss/utilities';
+
+// Global styles
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--cds-background);
+}
+
+#root {
+  min-height: 100vh;
+}

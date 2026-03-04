@@ -1,0 +1,35 @@
+@use '@carbon/react/scss/type' as type;
+
+.mainContainer {
+    display: flex;
+    height: calc(100vh - 3rem);
+}
+
+.contentArea {
+    flex: 1;
+    overflow: auto;
+    background-color: var(--cds-layer-)01;
+}
+
+.breadcrumbContainer {
+    padding: 2rem 2rem 0 2rem;
+    margin-top: 1rem;
+}
+
+.companyInfo {
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.companyName {
+    @include type.type-style('body-compact-01');
+    color: var(--cds-text-secondary);
+}
+
+.darkModeToggle {
+    padding: 0 0.5rem;
+    display: flex;
+    align-items: center;
+}

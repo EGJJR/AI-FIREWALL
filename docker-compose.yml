@@ -1,0 +1,109 @@
+version: '3.8'
+
+services:
+  sentinel-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sentinel-layer-api
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATABASE_TYPE=postgres
+      - DATABASE_URL=postgresql://postgres:postgres@postgres:5432/sentinel_layer
+      - REDIS_URL=redis://redis:6379
+      - PRESIDIO_SERVICE_URL=http://presidio:5000
+      - LLM_GUARD_SERVICE_URL=http://llm-guard:5001
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - ENCRYPTION_KEY=${ENCRYPTION_KEY:-change-this-32-character-key-now!}
+      - JWT_SECRET=${JWT_SECRET:-change-this-jwt-secret}
+    volumes:
+      - ./config:/app/config
+      - ./data:/app/data
+    depends_on:
+      - postgres
+      - redis
+      - presidio
+    networks:
+      - sentinel-network
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: sentinel-postgres
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=sentinel_layer
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - sentinel-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: sentinel-redis
+    command: redis-server --appendonly yes
+    volumes:
+      - redis-data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - sentinel-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  presidio:
+    image: mcr.microsoft.com/presidio-analyzer:latest
+    container_name: sentinel-presidio
+    ports:
+      - "5000:5000"
+    environment:
+      - PRESIDIO_ANALYZER_PORT=5000
+    networks:
+      - sentinel-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  llm-guard:
+    build:
+      context: ./services/llm-guard
+      dockerfile: Dockerfile
+    container_name: sentinel-llm-guard
+    ports:
+      - "5001:5001"
+    environment:
+      - PORT=5001
+    networks:
+      - sentinel-network
+    restart: unless-stopped
+    # Note: LLM-Guard service is optional
+    # If not available, the system will use fallback scanners
+
+volumes:
+  postgres-data:
+  redis-data:
+
+networks:
+  sentinel-network:
+    driver: bridge
+

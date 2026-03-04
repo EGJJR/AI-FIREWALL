@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentinelLayer API Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        .endpoint {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f9f9f9;
+            border-left: 4px solid #4CAF50;
+            border-radius: 4px;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        .status.healthy {
+            background: #4CAF50;
+            color: white;
+        }
+        .status.degraded {
+            background: #ff9800;
+            color: white;
+        }
+        .status.unhealthy {
+            background: #f44336;
+            color: white;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🛡️ SentinelLayer API Test Interface</h1>
+    
+    <div class="container">
+        <h2>Health Check</h2>
+        <button onclick="checkHealth()">Check Health</button>
+        <div id="healthResult" class="result" style="display:none;"></div>
+    </div>
+
+    <div class="container">
+        <h2>Moderation API</h2>
+        <p>Test content moderation and PII detection:</p>
+        <textarea id="moderateText" placeholder="Enter text to moderate...">My email is john.doe@example.com and my SSN is 123-45-6789</textarea>
+        <br>
+        <button onclick="testModeration()">Test Moderation</button>
+        <div id="moderateResult" class="result" style="display:none;"></div>
+    </div>
+
+    <div class="container">
+        <h2>Chat Completions API</h2>
+        <p>Test LLM chat with PII redaction:</p>
+        <input type="text" id="chatMessage" placeholder="Enter your message..." value="What is the capital of France?">
+        <br>
+        <button onclick="testChat()">Send Chat</button>
+        <div id="chatResult" class="result" style="display:none;"></div>
+    </div>
+
+    <div class="container">
+        <h2>API Endpoints</h2>
+        <div class="endpoint">
+            <strong>GET /health</strong><br>
+            <code>http://localhost:3000/health</code>
+        </div>
+        <div class="endpoint">
+            <strong>POST /v1/moderate</strong><br>
+            <code>http://localhost:3000/v1/moderate</code>
+        </div>
+        <div class="endpoint">
+            <strong>POST /v1/chat/completions</strong><br>
+            <code>http://localhost:3000/v1/chat/completions</code>
+        </div>
+        <div class="endpoint">
+            <strong>GET /v1/logs</strong><br>
+            <code>http://localhost:3000/v1/logs?limit=10</code>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000';
+
+        async function checkHealth() {
+            const resultDiv = document.getElementById('healthResult');
+            resultDiv.style.display = 'block';
+            resultDiv.textContent = 'Loading...';
+            
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                const data = await response.json();
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+                
+                // Update status indicator
+                const status = data.status || 'unknown';
+                resultDiv.innerHTML = `<span class="status ${status}">${status.toUpperCase()}</span><br><pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+            }
+        }
+
+        async function testModeration() {
+            const text = document.getElementById('moderateText').value;
+            const resultDiv = document.getElementById('moderateResult');
+            resultDiv.style.display = 'block';
+            resultDiv.textContent = 'Loading...';
+            
+            try {
+                const response = await fetch(`${API_BASE}/v1/moderate`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        text: text,
+                        scanners: {
+                            pii: true,
+                            secrets: true,
+                            promptInjection: true
+                        }
+                    })
+                });
+                const data = await response.json();
+                resultDiv.textContent = JSON.stringify(data, null, 2);
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+            }
+        }
+
+        async function testChat() {
+            const message = document.getElementById('chatMessage').value;
+            const resultDiv = document.getElementById('chatResult');
+            resultDiv.style.display = 'block';
+            resultDiv.textContent = 'Loading...';
+            
+            try {
+                const response = await fetch(`${API_BASE}/v1/chat/completions`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        messages: [
+                            { role: 'user', content: message }
+                        ],
+                        provider: 'openai',
+                        model: 'gpt-4',
+                        max_tokens: 100
+                    })
+                });
+                const data = await response.json();
+                
+                if (data.error) {
+                    resultDiv.textContent = `Error: ${JSON.stringify(data.error, null, 2)}`;
+                } else {
+                    const content = data.choices?.[0]?.message?.content || 'No response';
+                    resultDiv.textContent = `Response: ${content}\n\nFull Response:\n${JSON.stringify(data, null, 2)}`;
+                }
+            } catch (error) {
+                resultDiv.textContent = `Error: ${error.message}`;
+            }
+        }
+
+        // Auto-check health on load
+        window.onload = function() {
+            checkHealth();
+        };
+    </script>
+</body>
+</html>
+

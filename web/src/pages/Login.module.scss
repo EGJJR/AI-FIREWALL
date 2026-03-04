@@ -1,0 +1,33 @@
+@use '@carbon/react/scss/type' as type;
+
+.loginContainer {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--cds-layer-)01;
+    padding: 2rem;
+}
+
+.loginGrid {
+    max-width: 400px;
+}
+
+.submitButton {
+    width: 100%;
+}
+
+.signupPrompt {
+    text-align: center;
+    @include type.type-style('body-compact-01');
+    color: var(--cds-text-secondary);
+}
+
+.signupLink {
+    color: var(--cds-link-primary);
+    text-decoration: none;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}

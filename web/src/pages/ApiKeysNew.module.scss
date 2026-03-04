@@ -1,0 +1,56 @@
+@use '@carbon/react/scss/type' as type;
+
+.pageContainer {
+    padding: 2rem;
+}
+
+.headerRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.warningTile {
+    background-color: #fff3cd;
+    border: 1px solid #ffc107;
+}
+
+.apiKeyContainer {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 1rem;
+    background-color: var(--cds-layer-)01;
+    border-radius: 4px;
+}
+
+.apiKeyCode {
+    flex: 1;
+    @include type.type-style('code-01');
+    font-family: 'IBM Plex Mono', monospace;
+}
+
+.warningText {
+    @include type.type-style('body-compact-01');
+    color: var(--cds-text-secondary);
+    margin: 0;
+}
+
+.actionButtons {
+    display: flex;
+    gap: 0.25rem;
+}
+
+.headingSmall {
+    @include type.type-style('heading-compact-01');
+}
+
+.helperText {
+    @include type.type-style('body-compact-01');
+    color: var(--cds-text-secondary);
+}
+
+.codeSmall {
+    @include type.type-style('code-01');
+    font-family: 'IBM Plex Mono', monospace;
+}

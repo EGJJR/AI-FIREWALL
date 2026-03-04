@@ -1,0 +1,255 @@
+@use '@carbon/react/scss/type' as type;
+
+// Page container
+.pageContainer {
+    padding: 2rem;
+}
+
+// Header section
+.pageHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.pageTitle {
+    @include type.type-style('heading-03');
+    margin: 0;
+}
+
+.pageSubtitle {
+    @include type.type-style('body-compact-01');
+    color: var(--cds-text-secondary);
+    margin: 0.25rem 0 0 0;
+}
+
+.headerActions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.timeRangeButtons {
+    display: flex;
+    gap: 0.25rem;
+}
+
+// Network activity
+.networkSection {
+    position: relative;
+}
+
+.networkHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.headingSmall {
+    @include type.type-style('heading-compact-01');
+    margin: 0;
+}
+
+.networkGrid {
+    display: grid;
+    grid-template-columns: repeat(24, 1fr);
+    grid-template-rows: repeat(10, 1fr);
+    gap: 1px;
+    padding: 0.75rem;
+    background-color: var(--cds-layer-)01;
+    border-radius: 4px;
+    min-height: 140px;
+}
+
+.networkCell {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 1px;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.tooltip {
+    position: absolute;
+    transform: translateX(-50%) translateY(-100%);
+    background-color: var(--cds-background-inverse);
+    color: var(--cds-text-inverse);
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+    @include type.type-style('helper-text-01');
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.tooltipHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.tooltipDot {
+    width: 12px;
+    height: 12px;
+    background-color: var(--cds-interactive-)01;
+}
+
+.tooltipBold {
+    font-weight: bold;
+}
+
+.gridLabels {
+    display: flex;
+    justify-content: space-between;
+    @include type.type-style('helper-text-01');
+    color: var(--cds-text-secondary);
+    padding-top: 0.25rem;
+}
+
+// Metrics
+.metricCard {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    background-color: var(--cds-layer-)01;
+    border-radius: 4px;
+}
+
+.metricContent {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.metricLabel {
+    @include type.type-style('body-compact-01');
+    color: var(--cds-text-secondary);
+    margin-bottom: 0.25rem;
+}
+
+.metricValue {
+    @include type.type-style('productive-heading-03');
+    font-weight: bold;
+}
+
+.metricTrend {
+    @include type.type-style('helper-text-01');
+    font-weight: bold;
+    text-align: right;
+}
+
+// Charts
+.chartContainer {
+    height: 300px;
+    width: 100%;
+}
+
+.chartContainerSmall {
+    height: 250px;
+    width: 100%;
+}
+
+// Policy items
+.policyItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem;
+    background-color: var(--cds-layer-)01;
+    border-radius: 4px;
+}
+
+.policyName {
+    @include type.type-style('body-compact-01');
+    font-weight: bold;
+}
+
+.policyType {
+    @include type.type-style('helper-text-01');
+    color: var(--cds-text-secondary);
+}
+
+// Code
+.codeSmall {
+    @include type.type-style('code-01');
+}
+
+// Insights
+.insightItem {
+    padding: 0.75rem;
+    background-color: var(--cds-layer-)01;
+    border-radius: 4px;
+    border-left-width: 3px;
+    border-left-style: solid;
+}
+
+.insightTitle {
+    @include type.type-style('body-compact-01');
+    font-weight: bold;
+    margin-bottom: 0.25rem;
+}
+
+.insightBody {
+    @include type.type-style('helper-text-01');
+    color: var(--cds-text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.insightConfidence {
+    @include type.type-style('helper-text-01');
+    color: var(--cds-text-secondary);
+}
+
+// Test result
+.testResult {
+    padding: 1rem;
+    border-radius: 4px;
+    border-width: 1px;
+    border-style: solid;
+}
+
+.testResultError {
+    background-color: var(--cds-support-error-inverse);
+    border-color: var(--cds-support-error);
+}
+
+.testResultSuccess {
+    background-color: var(--cds-support-success-inverse);
+    border-color: var(--cds-support-success);
+}
+
+.textError {
+    color: var(--cds-support-error);
+}
+
+.textStrong {
+    font-weight: bold;
+}
+
+.marginTop05 {
+    margin-top: 0.5rem;
+}
+
+.violationList {
+    margin-top: 0.5rem;
+    padding-left: 1.5rem;
+
+    li {
+        @include type.type-style('body-compact-01');
+    }
+}
+
+.helperText {
+    @include type.type-style('body-compact-01');
+    color: var(--cds-text-secondary);
+}
+
+.fullWidthButton {
+    width: 100%;
+    justify-content: flex-start;
+}

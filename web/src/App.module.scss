@@ -1,0 +1,13 @@
+// No Sass imports needed - we'll use CSS custom properties directly
+
+.loadingContainer {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--cds-layer-01, #f4f4f4);
+}
+
+.loadingContent {
+    text-align: center;
+}

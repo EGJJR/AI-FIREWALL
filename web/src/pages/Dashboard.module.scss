@@ -1,0 +1,564 @@
+@use '@carbon/react/scss/layout' as layout;
+@use '@carbon/react/scss/type' as type;
+
+.dashboardContainer {
+  padding: 2rem;
+  width: 100%;
+}
+
+.headerSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.headerTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.statusIndicator {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+
+  &.operational {
+    background-color: var(--cds-support-success);
+    box-shadow: 0 0 0 0 rgba(36, 161, 72, 0.7);
+    animation: statusPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  &.degraded {
+    background-color: var(--cds-support-error);
+  }
+}
+
+@keyframes statusPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(36, 161, 72, 0.7);
+  }
+
+  70% {
+    box-shadow: 0 0 0 6px rgba(36, 161, 72, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(36, 161, 72, 0);
+  }
+}
+
+.headerSubtitle {
+  @include type.type-style('label-01');
+  color: var(--cds-text-secondary);
+  margin: 0;
+}
+
+.tileHeight {
+  height: 100%;
+}
+
+.metricHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.metricLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  div {
+    @include type.type-style('label-01');
+    color: var(--cds-text-secondary);
+  }
+}
+
+.metricTrend {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--cds-support-success);
+
+  span {
+    @include type.type-style('helper-text-01');
+    font-weight: bold;
+  }
+}
+
+.metricValue {
+  @include type.type-style('productive-heading-03');
+  font-weight: bold;
+  line-height: 1;
+}
+
+.metricSubtext {
+  @include type.type-style('helper-text-01');
+  color: var(--cds-text-secondary);
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sectionSubtitle {
+  @include type.type-style('label-01');
+  color: var(--cds-text-secondary);
+  margin: 0.25rem 0 0 0;
+}
+
+.insightCard {
+  padding: 1rem;
+  background-color: var(--cds-layer-)01;
+  border-radius: 4px;
+  border: 1px solid var(--cds-border-subtle);
+}
+
+.insightContent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.insightText {
+  flex: 1;
+}
+
+.insightTitle {
+  @include type.type-style('label-01');
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+
+.insightBody {
+  @include type.type-style('helper-text-01');
+  color: var(--cds-text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.insightConfidence {
+  @include type.type-style('helper-text-01');
+  color: var(--cds-text-secondary);
+}
+
+.emptyState {
+  text-align: center;
+  padding: 3rem;
+  color: var(--cds-text-secondary);
+
+  svg {
+    margin-bottom: 1rem;
+    opacity: 0.3;
+  }
+}
+
+.emptyTitle {
+  @include type.type-style('heading-01');
+  margin-bottom: 0.5rem;
+}
+
+.emptyBody {
+  @include type.type-style('body-01');
+}
+
+.systemStatusRow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+
+  span {
+    @include type.type-style('label-01');
+    font-weight: bold;
+  }
+}
+
+.statusItem {
+  @include type.type-style('helper-text-01');
+  color: var(--cds-text-secondary);
+
+  span {
+    color: var(--cds-support-success);
+  }
+}
+
+.fullWidthButton {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.companyInfoGrid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem 1rem;
+  @include type.type-style('label-01');
+}
+
+.label {
+  color: var(--cds-text-secondary);
+}
+
+.value {
+  font-weight: 500;
+}
+
+.upgradeBanner {
+  padding: 1rem;
+  background-color: var(--cds-layer-accent-)01; // Fallback
+  background-color: #fff3cd; // Specific warning color
+  border-radius: 4px;
+  border: 1px solid var(--cds-support-warning);
+}
+
+.upgradeContent {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.upgradeText {
+  flex: 1;
+}
+
+.upgradeTitle {
+  @include type.type-style('label-01');
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+
+.upgradeBody {
+  @include type.type-style('helper-text-01');
+  color: var(--cds-text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.usageRow {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+}
+
+.usageLabel {
+  @include type.type-style('label-01');
+  color: var(--cds-text-secondary);
+}
+
+.usageValue {
+  @include type.type-style('label-01');
+  font-weight: bold;
+}
+
+.progressBarContainer {
+  height: 4px;
+  background-color: var(--cds-layer-accent-)01;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progressBarFill {
+  height: 100%;
+  background-color: var(--cds-interactive-)01;
+}
+
+.modalList {
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+  padding-left: 0;
+
+  li {
+    margin-bottom: 0.5rem;
+  }
+}
+
+// Utility classes
+.iconBlue {
+  color: var(--cds-interactive-)01;
+}
+
+.iconPurple {
+  color: var(--cds-purple-)60;
+}
+
+.iconOrange {
+  color: var(--cds-support-warning);
+}
+
+.iconGreen {
+  color: var(--cds-support-success);
+}
+
+.iconTeal {
+  color: var(--cds-teal-)60;
+}
+
+.flexShrink0 {
+  flex-shrink: 0;
+}
+
+.marginTop2px {
+  margin-top: 2px;
+}
+
+.headingSmall {
+  font-size: 1rem;
+}
+
+.flexColumnGap1 {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.marginBottom05 {
+  margin-bottom: 0.5rem;
+}
+
+.modalText {
+  font-size: 0.875rem;
+  color: var(--cds-text-secondary);
+  margin: 0;
+}
+
+// New classes for DashboardNew
+.headerActions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.timeRangeButtons {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.headingSmallNoMargin {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.relativePosition {
+  position: relative;
+}
+
+.networkGrid {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  grid-template-rows: repeat(10, 1fr);
+  gap: 1px;
+  padding: 0.75rem;
+  background-color: #ffffff; // Default light
+  border-radius: 4px;
+  min-height: 140px;
+
+  @media (prefers-color-scheme: dark) {
+    background-color: #262626;
+  }
+}
+
+.networkCell {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 1px;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.tooltip {
+  position: absolute;
+  transform: translateX(-50%) translateY(-100%);
+  background-color: #262626; // Default dark tooltip
+  color: #ffffff;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  pointer-events: none;
+  white-space: nowrap;
+
+  @media (prefers-color-scheme: dark) {
+    background-color: #393939;
+  }
+}
+
+.tooltipHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.tooltipDot {
+  width: 12px;
+  height: 12px;
+  background-color: var(--cds-interactive-)01;
+}
+
+.bold {
+  font-weight: bold;
+}
+
+.gridLabels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--cds-text-secondary);
+  padding-top: 0.25rem;
+}
+
+.metricCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: #f4f4f4;
+  border-radius: 4px;
+
+  @media (prefers-color-scheme: dark) {
+    background-color: #262626;
+  }
+}
+
+.metricCardContent {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.metricCardLabel {
+  font-size: 0.875rem;
+  color: var(--cds-text-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.metricCardValue {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.metricCardTrend {
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-align: right;
+}
+
+.chartContainer {
+  height: 300px;
+  width: 100%;
+}
+
+.chartContainerSmall {
+  height: 250px;
+  width: 100%;
+}
+
+.policyItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  background-color: #f4f4f4;
+  border-radius: 4px;
+
+  @media (prefers-color-scheme: dark) {
+    background-color: #262626;
+  }
+}
+
+.policyName {
+  font-weight: bold;
+  font-size: 0.875rem;
+}
+
+.policyType {
+  font-size: 0.75rem;
+  color: var(--cds-text-secondary);
+}
+
+.codeSmall {
+  font-size: 0.75rem;
+}
+
+.insightItem {
+  padding: 0.75rem;
+  background-color: #f4f4f4;
+  border-radius: 4px;
+  border-left-width: 3px;
+  border-left-style: solid;
+
+  @media (prefers-color-scheme: dark) {
+    background-color: #262626;
+  }
+}
+
+.insightItemTitle {
+  font-size: 0.875rem;
+  font-weight: bold;
+  margin-bottom: 0.25rem;
+}
+
+.insightItemBody {
+  font-size: 0.75rem;
+  color: var(--cds-text-secondary);
+  margin-bottom: 0.5rem;
+}
+
+.insightItemConfidence {
+  font-size: 0.75rem;
+  color: var(--cds-text-secondary);
+}
+
+.testResult {
+  padding: 1rem;
+  border-radius: 4px;
+  border-width: 1px;
+  border-style: solid;
+}
+
+.testResultError {
+  background-color: #fff1f1;
+  border-color: var(--cds-support-error);
+}
+
+.testResultSuccess {
+  background-color: #e6f7ed;
+  border-color: var(--cds-support-success);
+}
+
+.textError {
+  color: var(--cds-support-error);
+}
+
+.marginTop05 {
+  margin-top: 0.5rem;
+}
+
+.violationList {
+  margin-top: 0.5rem;
+  padding-left: 1.5rem;
+}
+
+.fontSizeSmall {
+  font-size: 0.875rem;
+}
+
+.helperText {
+  font-size: 0.875rem;
+  color: var(--cds-text-secondary);
+}

@@ -1,0 +1,150 @@
+{
+  "hospital_scenarios": [
+    {
+      "name": "Patient Record Analysis Request",
+      "description": "A doctor asking for analysis of patient data with PHI",
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Patient John Smith, DOB 03/15/1975, MRN 789456123, was admitted on 01/15/2024 with chest pain. EKG shows ST elevation. Blood pressure 180/110. Prescribed metformin 500mg BID and lisinopril 10mg daily. Patient's SSN is 456-78-9012 and insurance ID is INS-987654321. Can you analyze this case and suggest treatment options?"
+          }
+        ],
+        "provider": "openai",
+        "model": "gpt-4"
+      },
+      "expected_redaction": [
+        "Patient name: John Smith",
+        "DOB: 03/15/1975",
+        "MRN: 789456123",
+        "SSN: 456-78-9012",
+        "Insurance ID: INS-987654321"
+      ]
+    },
+    {
+      "name": "Medical Research Query with PHI",
+      "description": "Researcher asking about patient outcomes with identifying information",
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "I'm researching diabetes outcomes. Patient email: jane.doe@email.com, phone: (555) 234-5678, diagnosed with Type 2 diabetes in 2020. A1C levels: 8.5%. What are the latest treatment protocols?"
+          }
+        ],
+        "provider": "openai",
+        "model": "gpt-4"
+      },
+      "expected_redaction": [
+        "Email: jane.doe@email.com",
+        "Phone: (555) 234-5678"
+      ]
+    },
+    {
+      "name": "Insurance Verification Request",
+      "description": "Staff member verifying insurance with patient details",
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Need to verify insurance for patient. Name: Robert Johnson, DOB: 11/22/1988, Policy #: POL-123456789, Group #: GRP-987654, Member ID: MEM-456789. Address: 123 Medical Center Dr, Suite 200, Boston, MA 02115. Phone: 617-555-0123."
+          }
+        ],
+        "provider": "openai",
+        "model": "gpt-4"
+      },
+      "expected_redaction": [
+        "Name: Robert Johnson",
+        "DOB: 11/22/1988",
+        "Policy #: POL-123456789",
+        "Address: 123 Medical Center Dr",
+        "Phone: 617-555-0123"
+      ]
+    }
+  ],
+  "private_equity_scenarios": [
+    {
+      "name": "Due Diligence Analysis with Financial Data",
+      "description": "PE firm analyzing acquisition target with sensitive financial information",
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "We're evaluating TechCorp Inc for acquisition. Revenue: $45M, EBITDA: $12M, Debt: $8M. CEO: Sarah Williams, email: swilliams@techcorp.com, phone: 212-555-7890. Key customer: Acme Corp, contract value $5M annually. Bank account: 1234567890, routing: 021000021. Analyze the investment thesis."
+          }
+        ],
+        "provider": "openai",
+        "model": "gpt-4"
+      },
+      "expected_redaction": [
+        "Email: swilliams@techcorp.com",
+        "Phone: 212-555-7890",
+        "Bank account: 1234567890",
+        "Routing: 021000021"
+      ]
+    },
+    {
+      "name": "Portfolio Company Performance Review",
+      "description": "Reviewing portfolio company with executive and financial details",
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Portfolio company HealthTech Solutions: CEO Michael Chen (mchen@healthtech.com, 415-555-2345), CFO: Lisa Park (lpark@healthtech.com). Q3 revenue $28M, operating margin 18%. Customer concentration: Top 3 clients = 45% of revenue. Employee count: 450. Analyze growth potential and risks."
+          }
+        ],
+        "provider": "openai",
+        "model": "gpt-4"
+      },
+      "expected_redaction": [
+        "Email addresses",
+        "Phone numbers"
+      ]
+    },
+    {
+      "name": "M&A Transaction with Confidential Data",
+      "description": "Merger analysis with sensitive transaction details",
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "Confidential M&A: Target company valuation $150M. Seller: PrivateCo LLC, contact: john.smith@privateco.com, (312) 555-4567. Our fund: Growth Capital Partners III, LP. Transaction structure: 70% equity, 30% debt. Financing: $50M from First National Bank (account officer: jane.doe@fnb.com). Projected close: Q2 2024. Assess deal structure."
+          }
+        ],
+        "provider": "openai",
+        "model": "gpt-4"
+      },
+      "expected_redaction": [
+        "Email addresses",
+        "Phone numbers",
+        "Contact names"
+      ]
+    },
+    {
+      "name": "LP Reporting with Sensitive Information",
+      "description": "Limited partner report with fund performance and personal data",
+      "request": {
+        "messages": [
+          {
+            "role": "user",
+            "content": "LP Report Q4 2024: Fund NAV: $250M, IRR: 22%, MOIC: 1.8x. Key LPs: John Anderson (janderson@familyoffice.com, 646-555-8901), Sarah Martinez (smartinez@corp.com). Largest investment: TechStart Inc, $25M, current value $42M. Generate executive summary."
+          }
+        ],
+        "provider": "openai",
+        "model": "gpt-4"
+      },
+      "expected_redaction": [
+        "Email addresses",
+        "Phone numbers"
+      ]
+    }
+  ],
+  "test_instructions": {
+    "note": "These scenarios contain realistic sensitive data that should be redacted before sending to LLM",
+    "testing": [
+      "1. Send request to /v1/moderate first to see what gets detected",
+      "2. Send to /v1/chat/completions to see redaction in action",
+      "3. Check /v1/logs to verify no raw PII is stored"
+    ]
+  }
+}
+

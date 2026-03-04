@@ -1,0 +1,55 @@
+@use '@carbon/react/scss/type' as type;
+
+.signupContainer {
+    max-width: 500px;
+    margin: 4rem auto;
+    padding: 2rem;
+    min-height: calc(100vh - 8rem);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.signupTile {
+    width: 100%;
+}
+
+.successContainer {
+    max-width: 600px;
+    margin: 4rem auto;
+    padding: 2rem;
+}
+
+.apiKeyDisplay {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 1rem;
+    background-color: var(--cds-layer-)01;
+    border-radius: 4px;
+    font-family: 'IBM Plex Mono', monospace;
+    word-break: break-all;
+}
+
+.apiKeyText {
+    flex: 1;
+}
+
+.codeBlock {
+    padding: 1rem;
+    background-color: var(--cds-layer-)01;
+    border-radius: 4px;
+    overflow: auto;
+}
+
+.headingSmall {
+    @include type.type-style('heading-compact-01');
+    margin-bottom: 1rem;
+}
+
+.divider {
+    @include type.type-style('body-compact-01');
+    text-align: center;
+    padding-top: 1rem;
+    border-top: 1px solid var(--cds-border-subtle-)01;
+}
